@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "us.serverguys/checks",
+  "title": "ServerGuys Checks",
+  "description": "Vendor risk, CVE, Base contract, email, domain and IP checks for agents, paid per call in USDC.",
+  "websiteUrl": "https://checks.serverguys.us",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "serverguys-checks-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "X402_PRIVATE_KEY",
+          "description": "Private key of a dedicated wallet holding a few dollars of USDC on Base; pays per call",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "MAX_USD_PER_CALL",
+          "description": "Largest single payment allowed, in USD",
+          "isRequired": false,
+          "format": "number",
+          "default": "0.10"
+        },
+        {
+          "name": "MAX_USD_PER_SESSION",
+          "description": "Total spend allowed until the server restarts, in USD",
+          "isRequired": false,
+          "format": "number",
+          "default": "1.00"
+        }
+      ]
+    }
+  ]
+}
