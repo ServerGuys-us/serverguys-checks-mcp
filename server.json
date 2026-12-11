@@ -4,6 +4,7 @@
   "title": "ServerGuys Checks",
   "description": "Vendor risk, CVE, Base contract, email, domain and IP checks for agents, paid per call in USDC.",
   "websiteUrl": "https://checks.serverguys.us",
+  "repository": { "url": "https://github.com/ServerGuys-us/serverguys-checks-mcp", "source": "github" },
   "version": "0.1.0",
   "packages": [
     {

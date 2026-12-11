@@ -4,6 +4,13 @@
   "description": "MCP server for ServerGuys Checks: vendor risk, CVE, smart contract, email, domain and IP checks, paid per call in USDC on Base via x402.",
   "mcpName": "us.serverguys/checks",
   "homepage": "https://checks.serverguys.us",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ServerGuys-us/serverguys-checks-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ServerGuys-us/serverguys-checks-mcp/issues"
+  },
   "author": "ServerGuys Labs <sales@serverguys.us>",
   "keywords": ["mcp", "mcp-server", "x402", "base", "usdc", "security", "vendor-risk", "cve", "email-security", "ai-agents"],
   "type": "module",
@@ -12,7 +19,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p .",

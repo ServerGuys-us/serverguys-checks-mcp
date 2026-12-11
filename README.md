@@ -57,6 +57,19 @@ Bad input, unknown products and server errors are not charged.
 
 Set `X402_NETWORK=eip155:84532`, `SERVERGUYS_CHECKS_URL` to a testnet deployment and `SERVERGUYS_PAY_TO` to its address. `test/smoke.mjs` runs the full check list against one.
 
+## Build from source
+
+```sh
+npm ci && npm run build
+node dist/index.js
+```
+
+This repository holds the MCP client only. The checks themselves run at https://checks.serverguys.us (machine-readable list: https://checks.serverguys.us/openapi.json).
+
 ## Contact
 
-ServerGuys Labs, sales@serverguys.us
+ServerGuys Labs, sales@serverguys.us. Bugs: open an issue.
+
+## License
+
+MIT
