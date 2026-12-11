@@ -17,7 +17,7 @@ import { ExactEvmScheme } from "@x402/evm";
 import { privateKeyToAccount } from "viem/accounts";
 import { z } from "zod";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 const NETWORKS: Record<string, { name: string; usdc: string; payTo: string; base: string }> = {
   "eip155:8453": { name: "Base", usdc: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
     payTo: "0x8d48bcbbf659d3c4ab1f0be57188f9cd5183f011", base: "https://checks.serverguys.us" },

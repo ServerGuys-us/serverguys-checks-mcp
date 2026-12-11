@@ -1,6 +1,6 @@
 {
   "name": "serverguys-checks-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for ServerGuys Checks: vendor risk, CVE, smart contract, email, domain and IP checks, paid per call in USDC on Base via x402.",
   "mcpName": "us.serverguys/checks",
   "homepage": "https://checks.serverguys.us",
