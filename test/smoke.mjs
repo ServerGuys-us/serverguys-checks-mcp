@@ -22,9 +22,9 @@ const check = (name, ok, detail) => { console.log(`${ok ? "PASS" : "FAIL"} ${nam
 // 1-5: normal server, session budget $0.05
 let c = await start({ MAX_USD_PER_SESSION: "0.05" });
 const tools = (await c.listTools()).tools.map((t) => t.name).sort();
-check("7 tools listed", tools.length === 7, tools.join(","));
+check("12 tools listed", tools.length === 12, tools.join(","));
 const list = JSON.parse(first(await c.callTool({ name: "list_checks", arguments: {} })));
-check("list_checks free, shows prices", list.checks.length === 6 && list.spentUsd === 0, `wallet ${list.wallet}`);
+check("list_checks free, shows prices", list.checks.length === 11 && list.spentUsd === 0, `wallet ${list.wallet}`);
 let r = await c.callTool({ name: "ip_intel", arguments: { ip: "8.8.8.8" } });
 check("ip_intel paid on testnet", !r.isError && /Paid \$0\.01 USDC .* tx 0x[0-9a-f]{64}/.test(first(r)), first(r).slice(-160));
 r = await c.callTool({ name: "ip_intel", arguments: { ip: "not-an-ip" } });
@@ -37,6 +37,17 @@ r = await c.callTool({ name: "email_auth", arguments: { domain: "example.com" } 
 check("email_auth paid within budget", !r.isError && /Paid \$0\.02/.test(first(r)), first(r).slice(-120));
 const after = JSON.parse(first(await c.callTool({ name: "list_checks", arguments: {} })));
 check("session total tracked", Math.abs(after.spentUsd - 0.03) < 1e-9 && after.receipts.length === 2, `spent ${after.spentUsd}`);
+await c.close();
+
+// The five quick checks, each paid at its exact price (dns_lookup is the $0.005 one).
+c = await start({ MAX_USD_PER_SESSION: "0.10" });
+for (const [name, args, price] of [["package_check", { ecosystem: "npm", name: "lodash", version: "4.17.15" }, "0.01"], ["http_headers", { domain: "github.com" }, "0.01"],
+  ["crawler_access", { domain: "nytimes.com" }, "0.01"], ["whois", { domain: "example.com" }, "0.01"], ["dns_lookup", { domain: "example.com", types: "A,MX" }, "0.005"]]) {
+  r = await c.callTool({ name, arguments: args });
+  check(`${name} paid $${price}`, !r.isError && first(r).includes(`Paid $${price} USDC`), first(r).slice(-150));
+}
+r = await c.callTool({ name: "package_check", arguments: { ecosystem: "npm", name: "zz-nope-91823-zz" } });
+check("unknown package not charged", r.isError === true && /Not charged/.test(first(r)), first(r).slice(0, 120));
 await c.close();
 
 // 6: wrong pinned payee -> the policy refuses to sign

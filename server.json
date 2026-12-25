@@ -2,15 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "us.serverguys/checks",
   "title": "ServerGuys Checks",
-  "description": "Vendor risk, CVE, Base contract, email, domain and IP checks for agents, paid per call in USDC.",
+  "description": "Email, domain, website, DNS, WHOIS, IP and npm/PyPI package checks. 10 a day free, no account.",
   "websiteUrl": "https://checks.serverguys.us",
   "repository": { "url": "https://github.com/ServerGuys-us/serverguys-checks-mcp", "source": "github" },
-  "version": "0.1.1",
+  "version": "0.2.0",
+  "icons": [{ "src": "https://checks.serverguys.us/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }],
+  "remotes": [{ "type": "streamable-http", "url": "https://checks.serverguys.us/mcp" }],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "serverguys-checks-mcp",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

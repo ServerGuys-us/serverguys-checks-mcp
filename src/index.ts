@@ -17,7 +17,7 @@ import { ExactEvmScheme } from "@x402/evm";
 import { privateKeyToAccount } from "viem/accounts";
 import { z } from "zod";
 
-const VERSION = "0.1.1";
+const VERSION = "0.2.0";
 const NETWORKS: Record<string, { name: string; usdc: string; payTo: string; base: string }> = {
   "eip155:8453": { name: "Base", usdc: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
     payTo: "0x8d48bcbbf659d3c4ab1f0be57188f9cd5183f011", base: "https://checks.serverguys.us" },
@@ -71,10 +71,30 @@ const CHECKS: Check[] = [
   { tool: "ip_intel", path: "/v1/ip-intel", priceAtomic: 10000, title: "IP intel ($0.01)",
     description: "IPv4 intel for mail and security: ASN, network, country, reverse DNS with forward confirmation, and status on 6 DNS blocklists. 0-100 score and findings. Costs $0.01 USDC.",
     input: { ip: z.string().regex(/^\d{1,3}(\.\d{1,3}){3}$/).describe("Public IPv4 address") }, query: (a) => ({ ip: a.ip }) },
+  { tool: "package_check", path: "/v1/package-check", priceAtomic: 10000, title: "npm or PyPI package check ($0.01)",
+    description: "Is this npm or PyPI package safe to install? Known vulnerabilities for the exact version and the version that fixes them, malicious-package reports, deprecation, age and install scripts. Returns ok, review or block. Costs $0.01 USDC.",
+    input: { ecosystem: z.enum(["npm", "pypi"]), name: z.string().min(1).max(214).describe("Package name, e.g. lodash or @types/node"),
+      version: z.string().optional().describe("Exact version; default is the latest") },
+    query: (a): Record<string, string> => ({ ecosystem: a.ecosystem, name: a.name, ...(a.version ? { version: a.version } : {}) }) },
+  { tool: "http_headers", path: "/v1/http-headers", priceAtomic: 10000, title: "Website security headers ($0.01)",
+    description: "Security headers of a website (HSTS, Content-Security-Policy, clickjacking, nosniff), cookie flags and HTTP to HTTPS redirects. 0-100 score and findings with fixes. Costs $0.01 USDC.",
+    input: { domain }, query: (a) => ({ domain: a.domain }) },
+  { tool: "crawler_access", path: "/v1/crawler-access", priceAtomic: 10000, title: "AI and search crawler access ($0.01)",
+    description: "Which of 14 AI and search crawlers (GPTBot, ClaudeBot, PerplexityBot, Googlebot and others) a website's robots.txt allows, the rule that decides, sitemaps and llms.txt. Costs $0.01 USDC.",
+    input: { domain, path: z.string().optional().describe("Path to test, default /") },
+    query: (a): Record<string, string> => ({ domain: a.domain, ...(a.path ? { path: a.path } : {}) }) },
+  { tool: "whois", path: "/v1/whois", priceAtomic: 10000, title: "WHOIS lookup ($0.01)",
+    description: "Domain registration: registered or not, registrar, creation and expiry dates, age and registry holds. No personal contact details. Costs $0.01 USDC.",
+    input: { domain }, query: (a) => ({ domain: a.domain }) },
+  { tool: "dns_lookup", path: "/v1/dns-lookup", priceAtomic: 5000, title: "DNS lookup ($0.005)",
+    description: "Live DNS records for a domain: A, AAAA, CNAME, MX, TXT, NS, SOA, CAA and DS with TTLs, and whether the name exists. Costs $0.005 USDC.",
+    input: { domain, types: z.string().optional().describe("Record types, comma separated, e.g. A,MX,TXT") },
+    query: (a): Record<string, string> => ({ domain: a.domain, ...(a.types ? { types: a.types } : {}) }) },
 ];
 
 const text = (s: string, isError = false) => ({ content: [{ type: "text" as const, text: s }], isError });
-const fmt = (atomic: number) => `$${(atomic / 1e6).toFixed(2)}`;
+// Two decimals, or three when needed ($0.005): rounding would overstate the cap passed to the x402 client.
+const fmt = (atomic: number) => `$${(atomic / 1e6).toFixed(atomic % 10000 ? 3 : 2)}`;
 
 async function paidCall(c: Check, args: any) {
   const q = c.query(args);

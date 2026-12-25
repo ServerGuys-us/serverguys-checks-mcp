@@ -1,18 +1,45 @@
 # serverguys-checks-mcp
 
-An MCP server that gives AI agents [ServerGuys Checks](https://checks.serverguys.us) as tools. Each call is paid in USDC on Base through [x402](https://www.x402.org/): no account, no API key, no subscription.
+MCP tools that check domains, email setup, websites, DNS, IP addresses, software packages and Base contracts. Run by [ServerGuys](https://serverguys.us), an IT company in Houston.
 
-| Tool | Price | Answers |
-|---|---|---|
-| `vendor_risk` | $0.10 | Should I trust, email or pay this company's domain? |
-| `cve_brief` | $0.05 | Which CVEs affect this exact product version, and are they exploited? |
-| `contract_check` | $0.02 | Is this Base contract verified, upgradeable, owned by one wallet, paused? |
-| `email_auth` | $0.02 | Is this domain's SPF, DMARC and DKIM set up right? |
-| `domain_health` | $0.02 | DNS, DNSSEC, TLS certificate and HTTPS status |
-| `ip_intel` | $0.01 | Network, reverse DNS and blocklist status of an IPv4 address |
-| `list_checks` | free | Prices, wallet in use, and what this session has spent |
+There are two ways to use them.
 
-## Setup
+## Free: the hosted connector
+
+Add this link to Claude, ChatGPT or any MCP client that supports remote servers. There is no account or key.
+
+```
+https://checks.serverguys.us/mcp
+```
+
+Claude Code:
+
+```sh
+claude mcp add --transport http serverguys-checks https://checks.serverguys.us/mcp
+```
+
+You get 10 checks a day. People using Claude or ChatGPT also share a daily pool for that assistant, so it can run out early. Setup steps for each app are at [checks.serverguys.us](https://checks.serverguys.us/#connect).
+
+## Paid: this npm package
+
+For agents with their own wallet. All 11 checks, with no daily limit, each paid in USDC on Base through [x402](https://www.x402.org/).
+
+| Tool | Package price | Hosted connector | Answers |
+|---|---|---|---|
+| `email_auth` | $0.02 | free | Is this domain's SPF, DMARC and DKIM set up right? |
+| `domain_health` | $0.02 | free | Nameservers, DNSSEC, TLS certificate and HTTPS status |
+| `http_headers` | $0.01 | free | Is this website missing security headers? |
+| `whois` | $0.01 | free | Who is the registrar, how old is the domain, when does it expire? |
+| `dns_lookup` | $0.005 | free | What are the live DNS records? |
+| `crawler_access` | $0.01 | free | Which AI and search crawlers may read this site? |
+| `package_check` | $0.01 | free | Is this npm or PyPI package version safe to install? |
+| `ip_intel` | $0.01 | free | Network, reverse DNS and blocklist status of an IPv4 address |
+| `contract_check` | $0.02 | free | Is this Base contract verified, upgradeable, owned by one wallet, paused? |
+| `vendor_risk` | $0.10 | not included | Should I trust, email or pay this company's domain? |
+| `cve_brief` | $0.05 | not included | Which CVEs affect this exact product version, and are they exploited? |
+| `list_checks` | free | free | Prices and limits |
+
+### Setup
 
 1. Make a **new wallet just for this** and send it a few dollars of USDC on Base. Do not use a wallet that holds anything else.
 2. Add the server to your MCP client with that wallet's private key.
@@ -64,7 +91,7 @@ npm ci && npm run build
 node dist/index.js
 ```
 
-This repository holds the MCP client only. The checks themselves run at https://checks.serverguys.us (machine-readable list: https://checks.serverguys.us/openapi.json).
+This repository holds the npm package only. The checks themselves run at https://checks.serverguys.us (machine-readable list: https://checks.serverguys.us/openapi.json).
 
 ## Contact
 

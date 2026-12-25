@@ -1,7 +1,7 @@
 {
   "name": "serverguys-checks-mcp",
-  "version": "0.1.1",
-  "description": "MCP server for ServerGuys Checks: vendor risk, CVE, smart contract, email, domain and IP checks, paid per call in USDC on Base via x402.",
+  "version": "0.2.0",
+  "description": "MCP server for ServerGuys Checks: vendor risk, CVE, package, website, email, domain, DNS, WHOIS, IP and Base contract checks, paid per call in USDC on Base via x402.",
   "mcpName": "us.serverguys/checks",
   "homepage": "https://checks.serverguys.us",
   "repository": {
@@ -12,7 +12,7 @@
     "url": "https://github.com/ServerGuys-us/serverguys-checks-mcp/issues"
   },
   "author": "ServerGuys Labs <sales@serverguys.us>",
-  "keywords": ["mcp", "mcp-server", "x402", "base", "usdc", "security", "vendor-risk", "cve", "email-security", "ai-agents"],
+  "keywords": ["mcp", "mcp-server", "x402", "base", "usdc", "security", "vendor-risk", "cve", "email-security", "ai-agents", "whois", "dns", "npm-audit", "security-headers", "robots-txt"],
   "type": "module",
   "bin": {
     "serverguys-checks-mcp": "dist/index.js"
